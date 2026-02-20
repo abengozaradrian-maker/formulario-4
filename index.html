@@ -72,6 +72,9 @@
             }
             let fechaAValidar = document.getElementById("fecha").value;
             let hoy = new Date();
+            alert(hoy);
+            let fechaLlegadaDate = new Date(fechaAValidar);
+             alert(fechaLlegadaDate);
              let fechaSeleccionada = new Date(fechaAValidar);
              if (fechaSeleccionada < hoy) {
                 alert("La fecha de alojamiento no puede ser anterior a hoy");
