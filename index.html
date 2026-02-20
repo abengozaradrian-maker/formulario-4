@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Reserva</title>
+    <style>
+        body{
+            background-image: url(https://media-cdn.tripadvisor.com/media/photo-s/16/1a/ea/54/hotel-presidente-4s.jpg);
+            background-size:cover;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #caja-login{
+            color: white;
+            background-color:rgba(255, 255, 255, 0.5);
+            border: 2px solid black;
+            text-align: center;
+            border-radius:10px;
+            padding: 10px;
+        }
+        #caja-login img{
+            width: 40%;
+        }
+    </style>
+</head>
+<body>
+    <div id="caja-login">
+     <h1>Reserva nuestro hotel</h1>
+     <form action="procesa.php" onsubmit="return validaFormulario()" method="post">
+         <p>
+            <label for="nombre">Nombre y apellidos</label>
+            <input type="text" id="nombre" name="nombre">
+        </p>
+        <p>
+            <label for="number">Días de Alojamiento</label>
+            <input type="number" id="días" name="días">
+        </p>
+        <p>
+            <label for="fuma">Fumador</label>
+            <input type="checkbox" id="fuma" name="fuma">
+        </p>
+        <p>
+            <label for="fecha">Fecha Alojamiento</label>
+            <input type="date" id="fecha" name="fecha">
+        </p>
+        <input type="submit" value="Reservar">
+     </form>
+     <script>
+        function validaFormulario(){
+            let nombreAValidar = document.getElementById("nombre").value;
+            if ( nombreAValidar.length==0){
+                alert("El nombre no puede ser vacío");
+                return false;
+            }
+            if ( nombreAValidar.length<10){
+                alert("El nombre y apellido");
+                return false;
+            }
+            let díasAValidar = document.getElementById("días").value;
+            if ( díasAValidar.length>3){
+                alert("El precio solo te permite 3 días");
+                return false;
+            }
+            let fumaAValidar = document.getElementById("fuma").checked;
+            if ( fumaAValidar.length==true){
+                alert("No se permite fumadores");
+                return false;
+            }
+            let fechaAValidar = document.getElementById("fecha").value;
+            if ( fechaAValidar.length==0){
+                alert("Pon un día");
+                document.getElementById("fecha").focus();
+                return false;
+            }
+            alert("El formulario fue correctamente enviado");
+            return true;
+        }
+     </script>
+    </div>
+</body>
+</html>   
