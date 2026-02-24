@@ -58,6 +58,8 @@
                 return false;
             }
             if ( nombreAValidar.length<10){
+                document.getElementById("nombre-ape").innerHTML="No puede ser menor a 10 caracteres";
+                document.getElementById("nombre-ape").focus();
                 alert("El nombre y apellido");
                 return false;
             }
