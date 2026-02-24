@@ -33,7 +33,8 @@
      <form action="procesa.php" onsubmit="return validaFormulario()" method="post">
          <p>
             <label for="nombre">Nombre y apellidos</label>
-            <input type="text" id="nombre" name="nombre">
+            <input type="text" id="nombre-ape" name="nombre">
+            <p id="aviso-nombre-ape" class="aviso"></p>
         </p>
         <p>
             <label for="number">Días de Alojamiento</label>
@@ -51,7 +52,7 @@
      </form>
      <script>
         function validaFormulario(){
-            let nombreAValidar = document.getElementById("nombre").value;
+            let nombreAValidar = document.getElementById("nombre-ape").value;
             if ( nombreAValidar.length==0){
                 alert("El nombre no puede ser vacío");
                 return false;
